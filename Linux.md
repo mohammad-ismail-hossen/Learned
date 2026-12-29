@@ -1593,6 +1593,15 @@ Log analysis: extract IP and HTTP status from nginx access log.
 # 500(Internal Server Error),  502(Bad Gateway)
 ```
 ---
+### Finding unique among duplicates
+
+```bash
+sort "file" | uniq -u
+# groups duplicates together 
+# and prints exactly one copy of each repeating line.
+```
+
+---
 
 ## 9. Vim Basics
 
@@ -2029,3 +2038,17 @@ ip r                    # Show routing table
 hostname -I             # Print all local IPs
 ```
 ---
+
+
+## Extra's
+
+### Encryption
+
+ROT13: A special Caesar cipher variant that shifts every letter by 13 places
+
+```bash
+tr 'A-Za-z' 'N-ZA-Mn-za-m'
+# tr(translate): swap characters from
+# transform first set to second second set
+# A-Z set becomes (N-Z) + (A-M) set
+```

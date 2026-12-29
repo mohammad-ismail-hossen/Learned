@@ -1,16 +1,10 @@
 # AWS Networking Fundamentals
 
-All of cloud networking:
-
-- *Who can access this?*
-- *How does traffic move?*
-- *How do we keep it secure?*
-
 ## Index
 
  - [Internet Basics](#part-1-internet-basics)
  - [AWS networking basics](#part-2---aws-networking)
- - [How it all fits together](#part-3---how-it-all-fits-together)
+ - [High level overview](#part-3---how-it-all-fits-together)
 
 ## Part 1: Internet Basics
 
@@ -18,19 +12,18 @@ All of cloud networking:
 
 An IP address is a unique address for a device on a network. Example:
 
+```bash
+192.168.1.10  
 ```
-192.168.1.10
-```
+A network is just a connection of multiple devices and this numbers specify a device by bits!
 
-To find each other, computers need IP addresses.
+To find each other, computers use IP addresses.
+
+Two types of IP:
 
 **Public IP**: Visible and reachable from the internet.
 
-> Metaphor: A storefront address anyone can walk up to.
-
-**Private IP**: Only works inside a private network, invisible to the outside world.
-
-> Metaphor: A room number inside a building. Meaningless for someone outside.
+**Private IP**: Invisible to outside the network, only works inside the private network.
 
 ---
 
@@ -42,81 +35,51 @@ To find each other, computers need IP addresses.
 
 ---
 
-### Subnet
-
-A subnet is a smaller, isolated section of a larger network.
-
-> Metaphor: **Network = City**, **Subnet = Neighborhood**
-
-- **Public subnet** - holds resources that need internet access
-- **Private subnet** - holds resources that should stay internal
-
----
-
 ### CIDR (Classless Inter-Domain Routing )
 
-CIDR notation defines how large a network is. A CIDR block divides a giant network into smaller, specific IP ranges so that we can hand them out efficiently without wasting any addresses.
+CIDR is a method of allocating ip addreses by range. It defines how large a network is. A CIDR block divides a giant network into smaller, specific IP ranges for efficient allocation.
 
+For example:
 ```
 10.0.0.0/16
 ```
+An IPv4 address is a 32-bit address, devided in four octets (per 8 bits).
 
-<details><summary>ipv4 address?</summary>
+A normal ip address is actually: 11000000 1010100 0000000 01000001
 
-An IPv4 address is a 32-bit address (bit:0,1). 
+Every octed is a decimal number between 0-255
 
-Example: 11000000101010000000000100000001
-
-Four octets: This 32 bits are divided into four groups of 8 bits, which are called octets. And every octet is a decimal number between 0-255 because 2⁸ = 256. So the decimal representation of the given example is: 192.168.1.1 which is familiar :)
-
-The total number of ipv4 adress is 2³² = 4,294,967,296 ; rougly 4 billion.
-
-</details>
-
-The number after `/` is called prefix length. It controls size:
+The number after `/` is called prefix length or network prefix. It controls the size:
 
 | CIDR | Network Size |
 |------|-------------|
 | `/16` | Large (65,536 addresses) |
-| `/24` | Medium (256 addresses) |
 | `/32` | Single IP address |
 
-> **smaller number = bigger network**.
 
-
-<details><summary>Prefix length math?</summary>
+Prefix length?
 
 In `10.0.0.0/24`:
 
-10.0.0.0 is the network address. /24 is the prefix. It means the first 24 bits (3 octets) are used for the network portion (network prefix) and remaining 8 bits (last octet) are available for addresses within that network (host bits).
+10.0.0.0 is the network address. /24 is the network prefix. It means the first 24 bits or 3 octets are used for the network portion and remaining 8 bits (last octet) are available for addresses within that network, it's called host bits.
 
-Because IPv4 has 32 bits:
-
-32 - 24 = 8 host bits
-
-2⁸ = 256 addresses
 
 For an IPv4 CIDR block:
 
 Total addresses = 2^(32 - prefix length)
 
-For /24:
+So for /24: 2³²⁻²⁴ = 2⁸ = 256 addresses
 
-2^(32 - 24)
-= 2⁸
-= 256 addresses
+For 192.168.0.104/32 all of it is network prefix, and none of it is host bits. Thats why the whole address is just one address~ 
 
-Because for /24 there is left only one octet, and we know one octed in decimal value is upto 256
+---
 
-For /32:
+### Subnet
 
-2^(32-32)
-= 2⁰
-= 1 address
+A subnet is a smaller, isolated section of a larger network.
 
-So, for 192.168.0.104/32 all of it is network prefix, and none of it is host bits. Thats why the whole address is just one address~ 
-
-</details>
+- **Public subnet** - route table points toward igw
+- **Private subnet** - route table pints toward local
 
 ---
 
